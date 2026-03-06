@@ -1,0 +1,59 @@
+INFO:     Started server process [6003]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8089 (Press CTRL+C to quit)
+WARNING: OPENAI_API_KEY not set. Using FakeISOAgent for demonstration.
+
+
+[1m> Entering new AgentExecutor chain...[0m
+[32;1m[1;3m
+Invoking: `get_mti_info` with `{'mti': '0100'}`
+
+
+[0m[36;1m[1;3mMTI 0100: Authorization Request[0m[32;1m[1;3mISO-8583 MTI 0100 is an Authorization Request.[0m
+
+[1m> Finished chain.[0m
+INFO:     127.0.0.1:45370 - "POST /chat HTTP/1.1" 200 OK
+
+
+[1m> Entering new AgentExecutor chain...[0m
+[32;1m[1;3m
+Invoking: `get_message_info` with `{'message_id': 'pacs.008'}`
+
+
+[0m[31;1m[1;3mMessage pacs.008: FIToFICustomerCreditTransfer: Used to send a credit transfer instruction from the debtor financial institution to the creditor financial institution.[0m[32;1m[1;3mISO-20022 message pacs.008 is FIToFICustomerCreditTransfer.[0m
+
+[1m> Finished chain.[0m
+INFO:     127.0.0.1:45374 - "POST /chat HTTP/1.1" 200 OK
+ (most recent call last):
+  File "/app/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 787, in __aexit__
+    raise exc_val
+  File "/app/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 755, in __aexit__
+    await self._on_completed_fut
+asyncio.exceptions.CancelledError: Cancelled via cancel scope 7f51f7d2a780 by <Task pending name='Task-2' coro=<LifespanOn.main() running at /app/.venv/lib/python3.12/site-packages/uvicorn/lifespan/on.py:86>>
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/app/.venv/lib/python3.12/site-packages/starlette/routing.py", line 694, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jules/.pyenv/versions/3.12.12/lib/python3.12/contextlib.py", line 217, in __aexit__
+    await anext(self.gen)
+  File "/app/chat_agent.py", line 171, in lifespan
+    await self._iso20022_ctx.__aexit__(None, None, None)
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/chat_agent.py", line 157, in cleanup
+    name=mcp_tool.name,
+  File "/app/.venv/lib/python3.12/site-packages/mcp/shared/session.py", line 238, in __aexit__
+    return await self._task_group.__aexit__(exc_type, exc_val, exc_tb)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 789, in __aexit__
+    if self.cancel_scope.__exit__(type(exc), exc, exc.__traceback__):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 469, in __exit__
+    raise RuntimeError(
+RuntimeError: Attempted to exit a cancel scope that isn't the current tasks's current cancel scope
+
+ERROR:    Application shutdown failed. Exiting.
+INFO:     Finished server process [5847]
